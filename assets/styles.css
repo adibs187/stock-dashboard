@@ -1,0 +1,171 @@
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.28), transparent 32%),
+        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.25), transparent 34%),
+        radial-gradient(circle at 50% 85%, rgba(20, 184, 166, 0.22), transparent 34%),
+        linear-gradient(135deg, #f8fafc 0%, #eef2ff 45%, #f0fdfa 100%);
+    }
+
+    .mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(14, 165, 233, 0.22), transparent 28%),
+        radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.18), transparent 30%),
+        radial-gradient(circle at 55% 75%, rgba(45, 212, 191, 0.18), transparent 28%);
+      filter: blur(10px);
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+      100% {
+        transform: scale(1.12) translate3d(-35px, 25px, 0);
+      }
+    }
+
+    .particle {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 26px rgba(59, 130, 246, 0.55);
+      z-index: -2;
+      animation: float 9s ease-in-out infinite;
+    }
+
+    .particle:nth-child(2) {
+      top: 16%;
+      right: 14%;
+      animation-delay: -2s;
+    }
+
+    .particle:nth-child(3) {
+      top: 72%;
+      right: 9%;
+      animation-delay: -5s;
+    }
+
+    .particle:nth-child(4) {
+      top: 30%;
+      left: 12%;
+      animation-delay: -1s;
+    }
+
+    .particle:nth-child(5) {
+      top: 78%;
+      left: 18%;
+      animation-delay: -7s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.55;
+      }
+      50% {
+        transform: translateY(-34px) scale(1.35);
+        opacity: 1;
+      }
+    }
+
+    .premium-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .premium-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(59,130,246,0.35), rgba(20,184,166,0.35));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .glow-button {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .glow-button::before {
+      content: "";
+      position: absolute;
+      inset: -80%;
+      background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.9), transparent, rgba(45,212,191,0.8), transparent);
+      animation: rotateGlow 3.8s linear infinite;
+      z-index: -2;
+    }
+
+    .glow-button::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, #2563eb, #7c3aed, #0f766e);
+      z-index: -1;
+    }
+
+    @keyframes rotateGlow {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loader-ring {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: 4px solid rgba(59, 130, 246, 0.18);
+      border-top-color: #2563eb;
+      border-left-color: #14b8a6;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.45s ease both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    input,
+    select {
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+      border-color: rgba(37, 99, 235, 0.65);
+    }
