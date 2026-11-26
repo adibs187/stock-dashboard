@@ -4,6 +4,8 @@
 
 A browser app for exporting historical stock data. Users specify ticker symbols, a date range, and a reporting frequency. The frontend sends the request to a deployed Google Apps Script web app.
 
+The project was built as a course exercise. The [course instructor’s project guide](https://shaytsaban.github.io/Vizu-IT-PAC/app.html) walks through how to build it.
+
 ## Features
 
 - Request data for one or more stock tickers.
